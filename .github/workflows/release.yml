@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate
+        run: |
+          node scripts/validate-version.js
+          node scripts/validate-theme.js
+          node scripts/validate-header.js
+      - name: Build release ZIP
+        run: |
+          VERSION=$(node -e "console.log(require('./theme.json').version)")
+          mkdir -p "zen-ai-${VERSION}/zen-ai/chrome"
+          cp chrome/*.uc.js "zen-ai-${VERSION}/zen-ai/chrome/"
+          cp preferences.json "zen-ai-${VERSION}/zen-ai/"
+          cp userChrome.css "zen-ai-${VERSION}/zen-ai/"
+          cp theme.json "zen-ai-${VERSION}/zen-ai/"
+          cp mod.json "zen-ai-${VERSION}/zen-ai/"
+          cd "zen-ai-${VERSION}"
+          zip -r "../zen-ai-${VERSION}.zip" .
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: zen-ai-*.zip
+          generate_release_notes: true

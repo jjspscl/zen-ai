@@ -1,0 +1,12 @@
+{
+  "name": "zen-ai",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "validate": "node scripts/validate-version.js && node scripts/validate-theme.js && node scripts/validate-header.js",
+    "bump": "node scripts/bump.js",
+    "bump:patch": "node scripts/bump.js patch",
+    "bump:minor": "node scripts/bump.js minor",
+    "bump:major": "node scripts/bump.js major"
+  }
+}

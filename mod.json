@@ -1,0 +1,54 @@
+{
+  "name": "zen-ai",
+  "displayName": "ZenAI",
+  "version": "0.1.0",
+  "description": "Privacy-first AI assistant for Zen Browser — summarize, chat, translate, and more with your own LLM",
+  "author": "jjspscl",
+  "license": "MIT",
+  "compatibility": {
+    "zen": ">=1.7.0"
+  },
+  "features": [
+    "Floating AI command palette (Alt+A)",
+    "Page summarization and Q&A",
+    "Selection actions: explain, rewrite, translate",
+    "Multi-tab research and synthesis",
+    "YouTube transcript summarization",
+    "Code explanation",
+    "Provider-agnostic: Ollama, OpenAI, Anthropic, Gemini, custom",
+    "IndexedDB session history"
+  ],
+  "files": {
+    "userChrome": "userChrome.css",
+    "preferences": "preferences.json",
+    "theme": "theme.json"
+  },
+  "preferences": {
+    "enabled": true,
+    "configurable": [
+      "zenai.provider",
+      "zenai.api_key",
+      "zenai.model",
+      "zenai.base_url",
+      "zenai.hotkey",
+      "zenai.newtab",
+      "zenai.tidy_titles",
+      "zenai.max_tokens"
+    ]
+  },
+  "tags": [
+    "ai",
+    "llm",
+    "assistant",
+    "productivity",
+    "summarize",
+    "translate",
+    "research"
+  ],
+  "marketplace": {
+    "submission_ready": false,
+    "zen_store_compatible": false,
+    "css_only": false,
+    "sine_primary": true
+  }
+}

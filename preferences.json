@@ -1,0 +1,96 @@
+[
+  {
+    "type": "text",
+    "label": "ZenAI",
+    "margin": "20px 0 8px 0",
+    "size": "20px"
+  },
+  {
+    "type": "text",
+    "label": "Privacy-first AI assistant for Zen Browser. Connect your own LLM — no servers, no tracking, no subscriptions.",
+    "margin": "0 0 18px 0"
+  },
+  {
+    "type": "separator",
+    "label": "Provider"
+  },
+  {
+    "type": "dropdown",
+    "property": "zenai.provider",
+    "label": "AI Provider",
+    "defaultValue": "ollama",
+    "options": [
+      { "label": "Ollama (local)", "value": "ollama" },
+      { "label": "OpenAI", "value": "openai" },
+      { "label": "Anthropic (Claude)", "value": "anthropic" },
+      { "label": "Google Gemini", "value": "gemini" },
+      { "label": "Custom (OpenAI-compat)", "value": "custom" }
+    ]
+  },
+  {
+    "type": "string",
+    "property": "zenai.api_key",
+    "label": "API Key",
+    "placeholder": "sk-... (leave blank for Ollama)"
+  },
+  {
+    "type": "string",
+    "property": "zenai.model",
+    "label": "Model",
+    "defaultValue": "llama3.2",
+    "placeholder": "gpt-4o / llama3.2 / claude-3-5-sonnet"
+  },
+  {
+    "type": "string",
+    "property": "zenai.base_url",
+    "label": "Base URL",
+    "defaultValue": "http://localhost:11434",
+    "placeholder": "http://localhost:11434"
+  },
+  {
+    "type": "separator",
+    "label": "Shortcuts"
+  },
+  {
+    "type": "string",
+    "property": "zenai.hotkey",
+    "label": "Open popup shortcut",
+    "defaultValue": "Alt+A",
+    "placeholder": "Alt+A"
+  },
+  {
+    "type": "separator",
+    "label": "Optional Features"
+  },
+  {
+    "type": "checkbox",
+    "property": "zenai.newtab",
+    "label": "Show AI prompt on new tab (Ctrl+T)",
+    "defaultValue": false,
+    "margin": "12px 0"
+  },
+  {
+    "type": "checkbox",
+    "property": "zenai.tidy_titles",
+    "label": "Tidy tab titles for pinned tabs",
+    "defaultValue": false,
+    "margin": "0 0 12px 0"
+  },
+  {
+    "type": "separator",
+    "label": "Context"
+  },
+  {
+    "type": "dropdown",
+    "property": "zenai.max_tokens",
+    "label": "Max page text length",
+    "defaultValue": "4000",
+    "options": [
+      { "label": "2000 tokens", "value": "2000" },
+      { "label": "4000 tokens", "value": "4000" },
+      { "label": "8000 tokens", "value": "8000" },
+      { "label": "16000 tokens", "value": "16000" },
+      { "label": "32000 tokens", "value": "32000" }
+    ]
+  }
+]

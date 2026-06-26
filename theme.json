@@ -1,0 +1,71 @@
+{
+  "id": "zen-ai",
+  "name": "ZenAI",
+  "description": "Privacy-first AI assistant for Zen Browser — summarize, chat, translate, and more with your own LLM",
+  "author": "jjspscl",
+  "version": "0.1.0",
+  "createdAt": "2026-06-26",
+  "updatedAt": "2026-06-26",
+  "homepage": "https://github.com/jjspscl/zen-ai",
+  "readme": "https://raw.githubusercontent.com/jjspscl/zen-ai/main/README.md",
+  "fork": ["zen"],
+  "ai": "yes",
+  "supportsUnload": true,
+  "tags": [
+    "Zen Browser",
+    "AI",
+    "LLM",
+    "Productivity",
+    "Summarize",
+    "Translate",
+    "Chat"
+  ],
+  "style": {
+    "chrome": "userChrome.css"
+  },
+  "scripts": {
+    "chrome/zenai-providers.uc.js": {
+      "name": "ZenAI Providers",
+      "description": "LLM provider abstraction layer (Ollama, OpenAI, Anthropic, Gemini, custom)",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 10
+    },
+    "chrome/zenai-context.uc.js": {
+      "name": "ZenAI Context",
+      "description": "Page/tab content extraction for LLM context",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 20
+    },
+    "chrome/zenai-popup.uc.js": {
+      "name": "ZenAI Popup",
+      "description": "Command palette popup triggered by Alt+A",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 30
+    },
+    "chrome/zenai-overlay.uc.js": {
+      "name": "ZenAI Overlay",
+      "description": "Floating chat overlay with streaming token output",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 40
+    },
+    "chrome/zenai-contextmenu.uc.js": {
+      "name": "ZenAI Context Menu",
+      "description": "Right-click AI actions on selected text and links",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 50
+    },
+    "chrome/zenai-sessions.uc.js": {
+      "name": "ZenAI Sessions",
+      "description": "IndexedDB session storage and sessions management page",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 60
+    },
+    "chrome/zenai-newtab.uc.js": {
+      "name": "ZenAI New Tab",
+      "description": "Optional AI prompt integration on new tab page (off by default)",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 70
+    }
+  },
+  "preferences": "preferences.json"
+}
